@@ -99,9 +99,18 @@ export const NON_MESSAGE_TYPES = new Set([
   "api-request",
   "api-request-blob",
   "api-request-shape",
+  // Which provider and credential kind each request was routed to, stamped per
+  // call (provider, credential, sessionId) — the same request journal as
+  // api-request, with no conversation content. Seen on 2.1.358.
+  "api-request-route",
   // Running tally of tool names used in the session, rewritten as tools
   // accumulate. devlog derives tool usage from assistant messages.
   "tools-used",
+  // Marker written as a tool call begins (toolUseId + name + input, keyed to
+  // the prompt and the last row). The assistant record's tool_use block
+  // carries the same toolUseId and input, so the call is already surfaced;
+  // every call-started in 2.1.358 transcripts pairs with one. Seen on 2.1.358.
+  "call-started",
   // Workflow run journals (subagents/workflows/wf_*/journal.jsonl): the resume
   // cache the Workflow tool writes beside its agent transcripts — one `launched`
   // line, `started`/`result`/`failed` per agent() call keyed "v2:<sha256>", and
